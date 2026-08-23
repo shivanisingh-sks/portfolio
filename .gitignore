@@ -1,0 +1,11 @@
+# Ignore raw source certificates, temp archives, and duplicate backups
+*.zip
+*.docx
+files/
+3.FSWD*
+Completion Certificate*
+ChatGPT Image*
+
+# Keep resume.pdf but ignore other raw PDFs if any
+*.pdf
+!resume.pdf
