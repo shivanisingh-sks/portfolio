@@ -1640,15 +1640,7 @@ function toggleAboutPhoto(){
   const img = document.getElementById('aboutMainPhoto');
   const label = document.getElementById('photoToggleLabel');
   if(!img) return;
-  if(currentAboutPhoto === 'hero'){
-    currentAboutPhoto = 'desk';
-    img.src = 'assets/about-portrait.jpg';
-    if(label) label.textContent = 'PORTRAIT VIEW';
-  } else {
-    currentAboutPhoto = 'hero';
-    img.src = 'assets/hero-portrait.jpg';
-    if(label) label.textContent = 'RESEARCH DESK';
-  }
+  img.src = 'assets/hero-portrait.jpg';
   if(window._cyberSetupPhoto) window._cyberSetupPhoto(img.src);
 }
 
