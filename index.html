@@ -276,10 +276,10 @@ h1.hero-title span{color:var(--cyan);}
 /* ===== ABOUT (light) ===== */
 .about-grid{display:grid;grid-template-columns:0.75fr 1.25fr;gap:52px;align-items:start;margin-top:12px;}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;}}
-.about-photo-wrap{position:relative;border-radius:12px;overflow:visible;background:#050e18;box-shadow:0 0 0 2px var(--cyan),0 0 32px rgba(40,224,240,0.35),0 0 80px rgba(40,224,240,0.12);animation:cyber-pulse 3s ease-in-out infinite;}
+.about-photo-wrap{position:relative;border-radius:12px;overflow:hidden;background:#050e18;border:2px solid var(--cyan);box-shadow:0 0 32px rgba(40,224,240,0.35),0 0 80px rgba(40,224,240,0.12);animation:cyber-pulse 3s ease-in-out infinite;}
 @keyframes cyber-pulse{0%,100%{box-shadow:0 0 0 2px var(--cyan),0 0 32px rgba(40,224,240,0.35),0 0 80px rgba(40,224,240,0.12);}50%{box-shadow:0 0 0 2px #a78bfa,0 0 48px rgba(167,139,250,0.45),0 0 100px rgba(40,224,240,0.18);}}
-.about-photo-wrap img{display:none;}
-#cyberCanvas{width:100%;display:block;border-radius:10px;}
+.about-photo-wrap img{width:100%;display:block;border-radius:10px;object-fit:cover;transition:transform 0.3s ease;}
+.about-photo-wrap:hover img{transform:scale(1.02);}
 .about-scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(40,224,240,0.9),transparent);animation:scan-move 2.8s linear infinite;opacity:0.9;z-index:4;pointer-events:none;border-radius:2px;}
 @keyframes scan-move{0%{top:0%;}100%{top:100%;}}
 .about-sig{position:absolute;bottom:10px;right:14px;font-family:var(--mono);color:var(--cyan);font-size:0.85rem;text-shadow:0 0 12px rgba(40,224,240,0.8);z-index:5;letter-spacing:2px;}
@@ -691,8 +691,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
     <div class="about-grid">
       <div class="reveal">
         <div class="about-photo-wrap" id="aboutPhotoWrap">
-          <img id="aboutMainPhoto" src="assets/hero-portrait.jpg" alt="Shivani K. Singh" crossorigin="anonymous" style="display:none">
-          <canvas id="cyberCanvas"></canvas>
+          <img id="aboutMainPhoto" src="assets/hero-portrait.jpg" alt="Shivani K. Singh">
           <div class="about-scan"></div>
           <div class="about-sig">&gt; SKS_</div>
           <div class="cyber-corner tl"></div>
@@ -1479,170 +1478,8 @@ function collapseSpotify(){
   frame.src = '';
 }
 
-/* ===================== CYBER DOT-MATRIX PHOTO EFFECT ===================== */
-(function initCyberPhoto(){
-  const img = document.getElementById('aboutMainPhoto');
-  const canvas = document.getElementById('cyberCanvas');
-  if(!img || !canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  // Floating particles (binary / hex chars)
-  const CHARS = '01アイウエオABCDEF∆∑Ω¢§♦'.split('');
-  let particles = [];
-  let glitchTimer = 0;
-  let glitching = false;
-  let glitchFrames = 0;
-  let offCanvas, offCtx;
-
-  function buildParticles(w, h){
-    particles = [];
-    const count = Math.floor((w * h) / 4200);
-    for(let i = 0; i < count; i++){
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        char: CHARS[Math.floor(Math.random()*CHARS.length)],
-        speed: 0.18 + Math.random() * 0.32,
-        opacity: 0.08 + Math.random() * 0.22,
-        size: 7 + Math.random() * 5,
-        color: Math.random() > 0.6 ? '#a78bfa' : '#28e0f0'
-      });
-    }
-  }
-
-  function drawDotMatrix(srcCanvas, W, H, glitch){
-    const DOT = 4;
-    const GAP = 1;
-    const STEP = DOT + GAP;
-    const tmp = document.createElement('canvas');
-    tmp.width = W; tmp.height = H;
-    const tc = tmp.getContext('2d');
-    tc.drawImage(srcCanvas, 0, 0, W, H);
-    const data = tc.getImageData(0, 0, W, H).data;
-
-    ctx.clearRect(0, 0, W, H);
-    // dark bg
-    ctx.fillStyle = '#050e18';
-    ctx.fillRect(0, 0, W, H);
-
-    let glitchOff = glitch ? (Math.random()-0.5)*14 : 0;
-    let glitchY1 = glitch ? Math.random()*H : -1;
-    let glitchH = glitch ? 8+Math.random()*24 : 0;
-
-    for(let y = 0; y < H; y += STEP){
-      for(let x = 0; x < W; x += STEP){
-        const idx = (y * W + x) * 4;
-        const r = data[idx], g = data[idx+1], b = data[idx+2], a = data[idx+3];
-        if(a < 10) continue;
-        const bright = (0.299*r + 0.587*g + 0.114*b) / 255;
-        if(bright < 0.05) continue;
-        const radius = (DOT/2) * (0.4 + bright * 0.6);
-
-        let px = x, py = y;
-        // glitch row shift
-        if(glitch && py > glitchY1 && py < glitchY1 + glitchH){
-          px += glitchOff;
-        }
-
-        // color: tint toward cyan for bright areas, violet for mid
-        let cr, cg, cb;
-        if(bright > 0.65){
-          cr = Math.min(255, r*0.3 + 40*255/255);
-          cg = Math.min(255, g*0.5 + 224*255/255);
-          cb = Math.min(255, b*0.4 + 240*255/255);
-        } else if(bright > 0.3){
-          cr = Math.min(255, r*0.35 + 167);
-          cg = Math.min(255, g*0.35 + 139);
-          cb = Math.min(255, b*0.5 + 250);
-        } else {
-          cr = Math.min(255,r*0.5+10);
-          cg = Math.min(255,g*0.5+30);
-          cb = Math.min(255,b*0.5+60);
-        }
-
-        ctx.beginPath();
-        ctx.arc(px + DOT/2, py + DOT/2, radius, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(${cr|0},${cg|0},${cb|0},${0.55 + bright*0.45})`;
-        ctx.fill();
-      }
-    }
-
-    // floating particles
-    particles.forEach(p=>{
-      ctx.font = `${p.size|0}px monospace`;
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = p.opacity * (glitch ? 1.5 : 1);
-      ctx.fillText(p.char, p.x, p.y);
-      p.y += p.speed;
-      if(p.y > H + 10){ p.y = -10; p.x = Math.random()*W; p.char = CHARS[Math.floor(Math.random()*CHARS.length)]; }
-    });
-    ctx.globalAlpha = 1;
-
-    // vignette
-    const vig = ctx.createRadialGradient(W/2,H/2,H*0.28,W/2,H/2,H*0.72);
-    vig.addColorStop(0,'rgba(5,14,24,0)');
-    vig.addColorStop(1,'rgba(5,14,24,0.65)');
-    ctx.fillStyle = vig;
-    ctx.fillRect(0,0,W,H);
-  }
-
-  function render(){
-    if(!offCanvas) return;
-    glitchTimer++;
-    if(!glitching && glitchTimer > 90 + Math.random()*120){
-      glitching = true; glitchFrames = 3 + Math.floor(Math.random()*5); glitchTimer = 0;
-    }
-    if(glitching){ glitchFrames--; if(glitchFrames <= 0) glitching = false; }
-    drawDotMatrix(offCanvas, canvas.width, canvas.height, glitching);
-    requestAnimationFrame(render);
-  }
-
-  function setup(src){
-    // Use fetch+blob to bypass local file:// CORS restrictions
-    fetch(src)
-      .then(r => r.blob())
-      .then(blob => {
-        const blobUrl = URL.createObjectURL(blob);
-        const probe = new Image();
-        probe.onload = function(){
-          const W = probe.naturalWidth;
-          const H = probe.naturalHeight;
-          canvas.width = W;
-          canvas.height = H;
-          offCanvas = document.createElement('canvas');
-          offCanvas.width = W; offCanvas.height = H;
-          offCtx = offCanvas.getContext('2d');
-          offCtx.drawImage(probe, 0, 0);
-          buildParticles(W, H);
-          render();
-          URL.revokeObjectURL(blobUrl);
-        };
-        probe.src = blobUrl;
-      })
-      .catch(() => {
-        // fallback placeholder
-        canvas.width = 500; canvas.height = 600;
-        ctx.fillStyle='#050e18'; ctx.fillRect(0,0,500,600);
-        ctx.font='18px monospace'; ctx.fillStyle='#28e0f0';
-        ctx.fillText('// IDENTITY LOADING...', 40, 300);
-      });
-  }
-
-  setup(img.src);
-
-  // Keep toggle working
-  window._cyberSetupPhoto = setup;
-})();
-
-/* ===================== ABOUT PHOTO TOGGLE ===================== */
-let currentAboutPhoto = 'hero';
-function toggleAboutPhoto(){
-  const img = document.getElementById('aboutMainPhoto');
-  const label = document.getElementById('photoToggleLabel');
-  if(!img) return;
-  img.src = 'assets/hero-portrait.jpg';
-  if(window._cyberSetupPhoto) window._cyberSetupPhoto(img.src);
-}
+/* ===================== ABOUT PHOTO ACCENTS ===================== */
+// Single unified photo asset: assets/hero-portrait.jpg
 
 /* ===================== TOOLKIT MODAL ===================== */
 function openToolkit(){ document.getElementById('toolkitModal').classList.add('open'); }
