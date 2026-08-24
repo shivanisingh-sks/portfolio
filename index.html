@@ -514,13 +514,17 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
 .trans-next{font-family:var(--mono);font-size:10.5px;color:var(--cyan);margin-top:12px;background:none;border:none;padding:0;}
 
 /* spotify */
-#spotifyWidget{width:66px;height:66px;border-radius:50%;background:var(--panel);border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,0.4);transition:width .3s,height .3s,border-radius .3s;overflow:hidden;}
-#spotifyWidget.expanded{width:300px;height:auto;border-radius:10px;cursor:default;flex-direction:column;align-items:stretch;padding:14px;}
-.spotify-collapsed-icon{font-size:22px;color:#1DB954;}
+#spotifyWidget{width:66px;height:66px;border-radius:50%;background:var(--panel);border:1px solid #1DB954;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,0.5),0 0 15px rgba(29,185,84,0.2);transition:all .35s cubic-bezier(0.34,1.56,0.64,1);overflow:hidden;}
+#spotifyWidget:hover{transform:scale(1.06);box-shadow:0 10px 30px rgba(0,0,0,0.6),0 0 20px rgba(29,185,84,0.4);}
+#spotifyWidget.expanded{width:min(380px, 90vw);height:auto;border-radius:12px;cursor:default;flex-direction:column;align-items:stretch;padding:14px;border-color:rgba(29,185,84,0.5);background:#0a0f18;}
+.spotify-collapsed-icon{font-size:24px;color:#1DB954;display:flex;align-items:center;justify-content:center;animation:spotifyPulse 2.5s infinite ease-in-out;}
+@keyframes spotifyPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
 #spotifyWidget.expanded .spotify-collapsed-icon{display:none;}
-.spotify-exp-head{display:none;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:10px;}
+.spotify-exp-head{display:none;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:10px;gap:8px;}
 #spotifyWidget.expanded .spotify-exp-head{display:flex;}
-.spotify-exp-head button{background:none;border:none;color:var(--muted);}
+.spotify-exp-head button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;}
+.spotify-exp-head button:hover{color:var(--text);}
+.spotify-live-badge{font-size:9.5px;color:#1DB954;background:rgba(29,185,84,0.12);padding:2px 8px;border-radius:10px;border:1px solid rgba(29,185,84,0.3);letter-spacing:0.04em;}
 
 /* toolkit fab + modal */
 #toolkitFab{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;color:#04141a;font-size:20px;box-shadow:0 8px 26px rgba(40,224,240,0.3);display:flex;align-items:center;justify-content:center;position:fixed;left:22px;bottom:22px;z-index:60;}
@@ -731,6 +735,19 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
         <div class="drives-block">
           <h4>What drives me</h4>
           <p>I like the moment a complicated security concept turns into a diagram someone else can build from. Outside project work, I help run CyberAnzen — SRMIST's cybersecurity club — organizing workshops and campus CTF competitions, because the same thing that makes me good at documentation makes me good at helping other people learn this field faster.</p>
+        </div>
+
+        <div class="playlist-block" style="background:linear-gradient(135deg,rgba(29,185,84,0.08),rgba(15,22,33,0.04));border:1px solid rgba(29,185,84,0.25);border-radius:8px;padding:18px 22px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:#1DB954;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:6px;">
+              <span class="live-dot" style="background:#1DB954;box-shadow:0 0 8px #1DB954;"></span> PORTFOLIO SOUNDTRACK
+            </div>
+            <h4 style="font-family:var(--display);font-size:1rem;color:var(--light-text);margin-bottom:4px;">Shivani's Cyber &amp; Coding Playlist</h4>
+            <p style="color:var(--light-muted);font-size:0.88rem;margin:0;">Listen while browsing! Automatically syncs live whenever I add new tracks to Spotify.</p>
+          </div>
+          <button class="btn" onclick="expandSpotify()" style="background:#1DB954;color:#031316;border:none;font-size:12px;padding:10px 16px;border-radius:4px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            ♫ LISTEN TO PLAYLIST
+          </button>
         </div>
 
         <div class="stats-grid" style="margin-top:30px;">
@@ -992,13 +1009,20 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
     </div>
   </div>
 
-  <div id="spotifyWidget" onclick="expandSpotify(event)">
+  <div id="spotifyWidget" onclick="expandSpotify(event)" title="Listen to Shivani's Portfolio Playlist">
     <span class="spotify-collapsed-icon">♫</span>
     <div class="spotify-exp-head">
-      <span><span class="live-dot" style="background:#1DB954;box-shadow:0 0 8px #1DB954;"></span> NOW PLAYING</span>
-      <button onclick="event.stopPropagation(); collapseSpotify();">✕</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="live-dot" style="background:#1DB954;box-shadow:0 0 8px #1DB954;"></span>
+        <strong style="color:var(--text);font-size:11px;">PORTFOLIO PLAYLIST</strong>
+        <span class="spotify-live-badge">LIVE SYNC</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://open.spotify.com/playlist/047HvKboXq9Qww9VgUMQZn" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="color:#1DB954;font-family:var(--mono);font-size:10px;text-decoration:none;font-weight:600;" title="Open in Spotify App">OPEN ↗</a>
+        <button onclick="event.stopPropagation(); collapseSpotify();" title="Close player">✕</button>
+      </div>
     </div>
-    <iframe id="spotifyFrame" style="display:none;border-radius:8px;" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <iframe id="spotifyFrame" style="display:none;border-radius:8px;" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </div>
 </div>
 
@@ -1335,6 +1359,7 @@ const termCommands = {
   achievements — Verified milestones
   blog         — Thoughts & articles
   resume       — Download / preview resume
+  playlist     — Listen to Shivani's portfolio Spotify playlist
   contact      — Connect with me
   clear        — Clear the terminal`,
   about: ()=> `Shivani K. Singh — Cybersecurity student & researcher at SRM Institute of Science and Technology.
@@ -1365,6 +1390,8 @@ Type "projects qavach" for details, or run "projects" alone then visit the Proje
     switchView('resume');
     return 'Resume download triggered. Opening preview...';
   },
+  playlist: ()=> { expandSpotify(); return 'Opening Shivani\'s Portfolio Spotify Playlist... [LIVE SYNC ACTIVE]'; },
+  music: ()=> { expandSpotify(); return 'Opening Shivani\'s Portfolio Spotify Playlist... [LIVE SYNC ACTIVE]'; },
   contact: ()=> { switchView('contact'); return 'Opening secure connection form...'; },
   whoami: ()=> 'guest@shivani-sec — welcome to SHIVANI.OS',
   sudo: ()=> 'Nice try. Zero-Trust means no one gets root by default. 😉',
@@ -1402,7 +1429,7 @@ termInput.addEventListener('keydown', (e)=>{
   }
 });
 const suggestEl = document.getElementById('termSuggest');
-['help','about','skills','projects','journey','resume','contact'].forEach(cmd=>{
+['help','about','skills','projects','journey','playlist','resume','contact'].forEach(cmd=>{
   const b = document.createElement('button');
   b.textContent = cmd;
   b.onclick = ()=>{ termInput.value = cmd; termInput.focus(); };
@@ -1449,7 +1476,7 @@ function expandSpotify(e){
   w.classList.add('expanded');
   const frame = document.getElementById('spotifyFrame');
   frame.style.display = 'block';
-  frame.src = 'https://open.spotify.com/embed/track/50EDY0zGZteoBy3hORXSba?utm_source=generator&theme=0&autoplay=1';
+  frame.src = 'https://open.spotify.com/embed/playlist/047HvKboXq9Qww9VgUMQZn?utm_source=generator&theme=0';
   
   // Play Web Audio notification chime when music is triggered
   try {
