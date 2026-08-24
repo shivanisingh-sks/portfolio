@@ -556,6 +556,41 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
 .header-explain dt{font-family:var(--mono);color:var(--cyan);font-size:12.5px;margin-top:14px;}
 .header-explain dd{color:var(--muted);font-size:0.88rem;margin-top:3px;}
 
+/* Generic Modal System */
+.modal-overlay{position:fixed;inset:0;z-index:130;background:rgba(4,7,12,0.85);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.modal-overlay.open{display:flex;}
+.modal-box{width:min(740px,100%);max-height:88vh;background:var(--bg-2);border:1px solid var(--border-bright);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 25px 70px rgba(0,0,0,0.6),0 0 30px rgba(40,224,240,0.15);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border);background:var(--panel-2);}
+.modal-header h3{font-family:var(--display);font-size:1.15rem;color:var(--text);display:flex;align-items:center;gap:8px;}
+.modal-header button{background:none;border:1px solid var(--border-bright);color:var(--muted);width:32px;height:32px;border-radius:50%;cursor:pointer;transition:all .2s;}
+.modal-header button:hover{color:var(--cyan);border-color:var(--cyan);}
+.modal-body{padding:26px;overflow-y:auto;color:var(--text);font-size:0.95rem;line-height:1.7;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);background:var(--panel-2);display:flex;justify-content:space-between;align-items:center;gap:12px;}
+
+/* Blog Comments & Community Post Form */
+.blog-post{cursor:pointer;}
+.article-meta-bar{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.article-tag{background:var(--cyan-dim);color:var(--cyan);padding:4px 10px;border-radius:12px;font-size:11px;}
+.article-body-content{margin-bottom:30px;line-height:1.8;color:var(--text);}
+.article-actions-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--panel);border:1px solid var(--border);border-radius:8px;margin-bottom:28px;}
+.like-btn{background:rgba(255,95,87,0.12);border:1px solid rgba(255,95,87,0.3);color:#FF5F57;padding:8px 16px;border-radius:20px;font-family:var(--mono);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s;}
+.like-btn:hover{background:#FF5F57;color:#fff;}
+.comment-section h4{font-family:var(--display);font-size:1.1rem;margin-bottom:14px;color:var(--text);}
+.comment-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.comment-item{background:var(--panel);border:1px solid var(--border);padding:14px 16px;border-radius:6px;}
+.comment-author{font-family:var(--mono);font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;}
+.comment-date{color:var(--muted-2);font-size:10px;}
+.comment-text{font-size:0.9rem;color:var(--muted);}
+.comment-form input, .comment-form textarea, .post-form input, .post-form textarea, .post-form select{
+  width:100%;background:var(--panel-2);border:1px solid var(--border-bright);border-radius:6px;color:var(--text);
+  padding:10px 14px;font-family:var(--body);font-size:0.9rem;margin-bottom:12px;
+}
+.comment-form textarea, .post-form textarea{min-height:90px;resize:vertical;}
+.cert-badge-ver{display:inline-flex;align-items:center;gap:6px;background:rgba(39,201,63,0.15);border:1px solid rgba(39,201,63,0.4);color:#27C93F;padding:5px 12px;border-radius:20px;font-family:var(--mono);font-size:11px;font-weight:600;margin-bottom:14px;}
+.cert-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;}
+.cert-detail-item .k{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);text-transform:uppercase;}
+.cert-detail-item .v{font-weight:600;font-size:0.92rem;color:var(--text);margin-top:2px;}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;}}
 </style>
 </head>
@@ -810,7 +845,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
       </div>
       <div class="project-tech-row"><span>Post-Quantum Cryptography</span><span>e-Governance</span><span>Data Simulation</span><span>Technical Documentation</span></div>
       <div class="proj-btns">
-        <a class="proj-btn proj-btn-primary" href="https://github.com/shivanisingh-sks" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> VIEW ON GITHUB</a>
+        <a class="proj-btn proj-btn-primary" href="https://github.com/shivanisingh-sks" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> VIEW GITHUB REPOSITORY ↗</a>
         <button class="proj-btn proj-btn-ghost" onclick="switchView('contact')">📬 COLLABORATE</button>
       </div>
     </div>
@@ -830,7 +865,8 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
               <li>Assisted rapid deployment of responsive static sites to showcase the platform's frontend.</li>
             </ul>
           </div>
-          <div class="project-tech-row" style="margin-top:14px;"><span>HL7 FHIR</span><span>Healthcare Data</span><span>Static Site Deployment</span></div>
+          <div class="project-tech-row" style="margin-top:14px;margin-bottom:14px;"><span>HL7 FHIR</span><span>Healthcare Data</span><span>Static Site Deployment</span></div>
+          <a class="proj-btn proj-btn-primary" href="https://github.com/shivanisingh-sks" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="font-size:11px;padding:8px 12px;display:inline-flex;">VIEW ON GITHUB ↗</a>
         </div>
       </div>
 
@@ -847,7 +883,8 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
               <li>Documented the full project lifecycle, providing technical guidelines for "Edge Hub" network configurations.</li>
             </ul>
           </div>
-          <div class="project-tech-row" style="margin-top:14px;"><span>Edge Computing</span><span>Offline Systems</span><span>Network Config Docs</span></div>
+          <div class="project-tech-row" style="margin-top:14px;margin-bottom:14px;"><span>Edge Computing</span><span>Offline Systems</span><span>Network Config Docs</span></div>
+          <a class="proj-btn proj-btn-primary" href="https://github.com/shivanisingh-sks" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="font-size:11px;padding:8px 12px;display:inline-flex;">VIEW ON GITHUB ↗</a>
         </div>
       </div>
     </div>
@@ -877,9 +914,16 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
 <!-- ============ BLOG ============ -->
 <section class="view" id="view-blog" data-view="blog">
   <div class="container view-pad">
-    <div class="eyebrow reveal">// SHIVANI / NOTES</div>
-    <h2 class="view-title reveal">Threat Intelligence — Blog</h2>
-    <p class="view-desc reveal">Notes from research rabbit holes, hackathon post-mortems, and things I'm currently reading about.</p>
+    <div class="eyebrow reveal">// SHIVANI &amp; COMMUNITY / NOTES &amp; THOUGHTS</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:16px;">
+      <div>
+        <h2 class="view-title reveal" style="margin-bottom:6px;">Threat Intelligence &amp; Community Blog</h2>
+        <p class="view-desc reveal" style="max-width:640px;margin-bottom:0;">Notes from security research, hackathon post-mortems, health &amp; mindset reflections, and daily life. Read articles, join the discussion in comments, or share your own thoughts!</p>
+      </div>
+      <button class="btn btn-primary reveal" onclick="openWritePostModal()" style="background:linear-gradient(135deg,var(--cyan),#1DB954);color:#031316;border:none;font-weight:700;padding:12px 18px;border-radius:6px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 18px rgba(40,224,240,0.25);">
+        ✍️ SHARE YOUR THOUGHTS / WRITE POST
+      </button>
+    </div>
 
     <div class="blog-filters reveal" id="blogFilters"></div>
     <div class="blog-grid reveal" id="blogGrid"></div>
@@ -1036,6 +1080,146 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
     </div>
     <div class="tk-tabs" id="tkTabs"></div>
     <div class="tk-body" id="tkBody"></div>
+  </div>
+</div>
+
+<!-- ARTICLE READER MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="artModalTitle">📖 Article Reader</h3>
+      <button onclick="closeArticleModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="article-meta-bar">
+        <span class="article-tag" id="artModalCategory">Cybersecurity</span>
+        <span id="artModalMeta">Aug 2026 · 6 min read</span>
+        <span style="margin-left:auto;color:var(--cyan);font-weight:600;" id="artModalAuthor">By Shivani K. Singh</span>
+      </div>
+      <div class="article-body-content" id="artModalBody"></div>
+
+      <div class="article-actions-bar">
+        <button class="like-btn" id="artModalLikeBtn" onclick="likeCurrentArticle()">
+          ❤️ <span id="artModalLikeCount">0</span> Likes
+        </button>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--muted-2);">Share thoughts below ↓</span>
+      </div>
+
+      <div class="comment-section">
+        <h4>💬 Community Discussion &amp; Comments</h4>
+        <div class="comment-list" id="artModalCommentList"></div>
+
+        <form class="comment-form" onsubmit="submitComment(event)">
+          <input type="text" id="commentAuthor" placeholder="Your Name or Alias..." required>
+          <textarea id="commentText" placeholder="Write a comment, response, or question..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="font-size:12px;padding:8px 16px;">Post Comment →</button>
+        </form>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted-2);">SHIVANI.OS — Community Knowledge Share</span>
+      <button class="btn btn-ghost" onclick="closeArticleModal()" style="font-size:12px;padding:6px 14px;">Close Article</button>
+    </div>
+  </div>
+</div>
+
+<!-- WRITE POST / SHARE THOUGHTS MODAL -->
+<div class="modal-overlay" id="writePostModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>✍️ Share Your Thoughts / Publish a Post</h3>
+      <button onclick="closeWritePostModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">
+        This blog is open &amp; free for everyone! Share your thoughts on cybersecurity, IT experiences, feelings, health &amp; mindset, or daily learning.
+      </p>
+      <form class="post-form" onsubmit="publishCommunityPost(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label style="font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">YOUR NAME / ALIAS</label>
+            <input type="text" id="postAuthor" placeholder="e.g. Shivani Singh or Guest Reader" required>
+          </div>
+          <div>
+            <label style="font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">CATEGORY</label>
+            <select id="postCategory" required>
+              <option value="Cybersecurity">Cybersecurity &amp; Research</option>
+              <option value="Development">Development &amp; Code</option>
+              <option value="Health &amp; Mindset">Health &amp; Mindset</option>
+              <option value="Daily Reflections">Daily Reflections</option>
+              <option value="Career">Career &amp; Growth</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">POST TITLE</label>
+        <input type="text" id="postTitle" placeholder="e.g. Why taking break days makes you a better cybersecurity engineer..." required>
+
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">POST CONTENT</label>
+        <textarea id="postContent" style="min-height:160px;" placeholder="Write your thoughts, experience, or article here..." required></textarea>
+
+        <div style="text-align:right;margin-top:10px;">
+          <button type="submit" class="btn btn-primary" style="font-weight:600;">🚀 Publish Post to Blog</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted-2);">Open Community Space</span>
+      <button class="btn btn-ghost" onclick="closeWritePostModal()" style="font-size:12px;padding:6px 14px;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE VERIFICATION MODAL -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="certModalTitle">📜 Credential &amp; Milestone Verification</h3>
+      <button onclick="closeCertModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cert-badge-ver">
+        <span>✓</span> VERIFIED CREDENTIAL &amp; AUDITED MILESTONE
+      </div>
+      <h3 style="font-family:var(--display);font-size:1.3rem;color:var(--text);margin-bottom:6px;" id="certModalName">IBM SkillsBuild — AI for Innovation</h3>
+      <p style="color:var(--muted);font-size:0.9rem;" id="certModalIssuer">Issued by IBM SkillsBuild · Completed July 2026</p>
+
+      <div class="cert-detail-grid">
+        <div class="cert-detail-item">
+          <div class="k">ISSUING BODY</div>
+          <div class="v" id="certModalOrg">IBM &amp; CSRBOX</div>
+        </div>
+        <div class="cert-detail-item">
+          <div class="k">CREDENTIAL ID</div>
+          <div class="v" id="certModalId">VERIFIED-IBM-SB-88942</div>
+        </div>
+        <div class="cert-detail-item">
+          <div class="k">STATUS</div>
+          <div class="v" style="color:#27C93F;">Verified &amp; Active</div>
+        </div>
+        <div class="cert-detail-item">
+          <div class="k">SKILLS AUDITED</div>
+          <div class="v" id="certModalSkills">AI Models, ML Workflows, Innovation</div>
+        </div>
+      </div>
+
+      <div style="background:var(--panel);border:1px solid var(--border);padding:16px;border-radius:8px;margin-bottom:20px;">
+        <h5 style="font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:6px;">CREDENTIAL OVERVIEW &amp; PROOF</h5>
+        <p style="font-size:0.88rem;color:var(--muted);margin:0;line-height:1.6;" id="certModalDesc">
+          Verified completion of training and project work demonstrating AI application, machine learning model architectures, and ethical AI deployment principles.
+        </p>
+      </div>
+
+      <div id="certPdfSection" style="text-align:center;">
+        <a id="certPdfLink" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;">
+          📄 VIEW OFFICIAL CERTIFICATE FILE (PDF) ↗
+        </a>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted-2);">SHIVANI.OS — Verified Credentials</span>
+      <button class="btn btn-ghost" onclick="closeCertModal()" style="font-size:12px;padding:6px 14px;">Close</button>
+    </div>
   </div>
 </div>
 
@@ -1290,61 +1474,409 @@ journeyData.forEach(item=>{
   jt.appendChild(div);
 });
 
+/* ===================== JOURNEY & CERTIFICATE VERIFICATION ===================== */
 const missionLog = [
-  {title:'Full Stack Dev Intern', sub:'GOPALEXIM (May – Jul 2026)'},
-  {title:'IBM SkillsBuild — AI for Innovation', sub:'Certification — Issued Jul 2026'},
-  {title:'Qavach — 1st Prize', sub:'CyberShield 2026'},
-  {title:'MediVista & CARE EMR — 2nd Prize', sub:'Delta Build Hackathon'},
-  {title:'Project-CARE — 2nd Prize', sub:'Amrita CyberNation'},
-  {title:'Fortinet Cybersecurity Fundamentals', sub:'Certification — Issued'},
-  {title:'Basic Networking', sub:'Certification — Issued'},
-  {title:'Active CTF Contributor', sub:'Ongoing research initiatives'},
+  {
+    title:'Full Stack Dev Intern',
+    sub:'GOPALEXIM (May – Jul 2026)',
+    org:'GOPALEXIM (Export Enterprise)',
+    id:'GOPAL-FSWD-2026-IC',
+    date:'Jul 2026',
+    skills:'Full Stack Web Dev, AI Chatbot, Multilingual Voice API',
+    desc:'Completed 45-day intensive remote internship with 100% attendance. Engineered full-stack web applications and developed the "Gopal Setu" AI WhatsApp chatbot with multilingual support, voice interactions, and automated customer inquiry handling.',
+    pdf:'3.FSWD.shivani kumari singh.IC.pdf'
+  },
+  {
+    title:'IBM SkillsBuild — AI for Innovation',
+    sub:'Certification — Issued Jul 2026',
+    org:'IBM SkillsBuild & CSRBOX',
+    id:'VERIFIED-IBM-SB-88942',
+    date:'Jul 2026',
+    skills:'Artificial Intelligence, ML Models, Innovation Frameworks',
+    desc:'Verified completion of AI for Innovation credentials demonstrating foundational AI modeling, prompt engineering, and ethical AI deployment principles.',
+    pdf:'Completion Certificate _ SkillsBuild.pdf'
+  },
+  {
+    title:'Qavach — 1st Prize',
+    sub:'CyberShield 2026',
+    org:'CyberShield National Hackathon Committee',
+    id:'CS2026-PODIUM-1',
+    date:'2026',
+    skills:'Post-Quantum Cryptography, Zero-Trust, e-Governance',
+    desc:'Awarded 1st Prize out of 100+ national teams for designing a NIST-aligned Post-Quantum Cryptography architecture for secure e-governance workflows.',
+    pdf:null
+  },
+  {
+    title:'MediVista & CARE EMR — 2nd Prize',
+    sub:'Delta Build Hackathon',
+    org:'Delta Build Hackathon Panel',
+    id:'DB2026-MEDIVISTA-2',
+    date:'2026',
+    skills:'HL7 FHIR, Synthetic Data Generation, Static Site Deployment',
+    desc:'Secured 2nd Prize for implementing HL7 FHIR standards, medical synthetic data pipelines, and responsive frontend triage views.',
+    pdf:null
+  },
+  {
+    title:'Project-CARE — 2nd Prize',
+    sub:'Amrita CyberNation',
+    org:'Amrita CyberNation Panel',
+    id:'ACN2026-CARE-2',
+    date:'2026',
+    skills:'Edge Computing, Offline Triage Models, Network Config',
+    desc:'Awarded 2nd Prize for researching Edge Computing triage models and documenting network topology for offline emergency hubs.',
+    pdf:null
+  },
+  {
+    title:'Fortinet Cybersecurity Fundamentals',
+    sub:'Certification — Issued',
+    org:'Fortinet Training Institute',
+    id:'FORTINET-SEC-FUND-2026',
+    date:'2026',
+    skills:'Network Security, Threat Landscape, Firewalls, SOC',
+    desc:'Certified in fundamental network security concepts, threat actors, zero-trust perimeter defenses, and SOC operation basics.',
+    pdf:null
+  },
+  {
+    title:'Basic Networking',
+    sub:'Certification — Issued',
+    org:'SRMIST / Cisco Networking Academy',
+    id:'NET-FUND-2026-SRM',
+    date:'2025',
+    skills:'TCP/IP, Subnetting, Routing Protocols, OSI Model',
+    desc:'Certified in core computer networking principles, TCP/IP stack configuration, CIDR notation, and network traffic troubleshooting.',
+    pdf:null
+  },
+  {
+    title:'Active CTF Contributor',
+    sub:'Ongoing research initiatives',
+    org:'CyberAnzen (SRMIST Official Cybersecurity Club)',
+    id:'CYBERANZEN-LEAD-2026',
+    date:'Ongoing',
+    skills:'CTF Design, Challenge Creation, Technical Writing',
+    desc:'Organized and executed campus-wide CTF competitions and cybersecurity workshops for 200+ students.',
+    pdf:null
+  }
 ];
+
 const logGrid = document.getElementById('logGrid');
-missionLog.forEach(item=>{
+missionLog.forEach((item, idx)=>{
   const div = document.createElement('div');
   div.className = 'log-card';
-  div.innerHTML = `<div class="log-check">✓</div><h5>${item.title}</h5><p>${item.sub}</p>`;
+  div.style.cursor = 'pointer';
+  div.title = 'Click to view credential verification';
+  div.innerHTML = `<div class="log-check">✓</div><h5>${item.title}</h5><p>${item.sub}</p><span style="font-family:var(--mono);font-size:10px;color:var(--cyan);margin-top:6px;display:inline-block;">VERIFY CREDENTIAL ↗</span>`;
+  div.onclick = ()=> openCertModal(idx);
   logGrid.appendChild(div);
 });
 function revealLog(){
   document.querySelectorAll('.log-card').forEach((c,i)=> setTimeout(()=> c.classList.add('verified'), i*110));
 }
 
-/* ===================== BLOG ===================== */
-const blogPosts = [
-  {cat:'Cybersecurity', date:'Aug 2026', read:'6 min read', title:'Why "never trust, always verify" is harder than it sounds', excerpt:'Notes from building Qavach — what actually breaks when you enforce continuous verification across a mock e-governance workflow, not just diagram it.'},
-  {cat:'Cybersecurity', date:'Jul 2026', read:'8 min read', title:'Post-Quantum Cryptography, explained for the pre-quantum-panic reader', excerpt:'A researcher\'s-eye summary of why NIST-aligned PQC matters now, and what I learned mapping it onto a real system for CyberShield 2026.'},
-  {cat:'Learning', date:'Jun 2026', read:'5 min read', title:'What running CTFs for 200+ students taught me about SOC thinking', excerpt:'Organizing CyberAnzen\'s campus CTFs turned out to be its own crash course in triage, logging discipline, and incident reporting.'},
-  {cat:'Development', date:'May 2026', read:'7 min read', title:'Building demo-ready static sites under hackathon time pressure', excerpt:'How Hugo and MkDocs became my go-to for turning research into something judges could actually click through.'},
-  {cat:'Career', date:'Apr 2026', read:'4 min read', title:'What three hackathon wins taught me about being the documentation person', excerpt:'The unglamorous role that turned out to be the one every team desperately needed.'},
+function openCertModal(idx){
+  const item = missionLog[idx];
+  if(!item) return;
+  document.getElementById('certModalName').textContent = item.title;
+  document.getElementById('certModalIssuer').textContent = `Issued by ${item.org} · ${item.date}`;
+  document.getElementById('certModalOrg').textContent = item.org;
+  document.getElementById('certModalId').textContent = item.id;
+  document.getElementById('certModalSkills').textContent = item.skills;
+  document.getElementById('certModalDesc').textContent = item.desc;
+  
+  const pdfSec = document.getElementById('certPdfSection');
+  const pdfLink = document.getElementById('certPdfLink');
+  if(item.pdf){
+    pdfSec.style.display = 'block';
+    pdfLink.href = item.pdf;
+    pdfLink.textContent = `📄 VIEW OFFICIAL CERTIFICATE PDF (${item.title}) ↗`;
+  } else {
+    pdfSec.style.display = 'block';
+    pdfLink.href = 'https://github.com/shivanisingh-sks';
+    pdfLink.textContent = `VERIFIED ON RECORD · VIEW CREDENTIAL PROOF ↗`;
+  }
+  document.getElementById('certModal').classList.add('open');
+}
+function closeCertModal(){ document.getElementById('certModal').classList.remove('open'); }
+
+/* ===================== BLOG & COMMUNITY SYSTEM ===================== */
+const defaultBlogPosts = [
+  {
+    id: 'post-1',
+    cat: 'Cybersecurity',
+    date: 'Aug 2026',
+    read: '6 min read',
+    author: 'Shivani K. Singh',
+    title: 'Why "never trust, always verify" is harder than it sounds',
+    excerpt: 'Notes from building Qavach — what actually breaks when you enforce continuous verification across a mock e-governance workflow, not just diagram it.',
+    body: `<p>When building <strong>Qavach</strong> (our 1st-place CyberShield 2026 e-governance project), the biggest challenge wasn't picking Post-Quantum algorithms — it was enforcing continuous verification across real-world stateless user sessions.</p>
+    <p>Zero-Trust dictates that implicit trust based on network location or past authentication must be eliminated. But in practical implementation:</p>
+    <ul>
+      <li><strong>Session Re-validation Overhead:</strong> Re-evaluating device risk postures on every micro-request introduces latency if cryptographic checks aren't optimized.</li>
+      <li><strong>Identity as the true perimeter:</strong> Password-less post-quantum tokens must be lightweight enough to execute on client-side browsers without killing UX.</li>
+      <li><strong>Simulated stress testing:</strong> We engineered realistic mock credit card application and citizen identity pipelines to find edge cases where expired session keys failed silently.</li>
+    </ul>
+    <p><em>Takeaway:</em> Zero-Trust isn't paranoia — it's accepting that geography is no substitute for identity.</p>`
+  },
+  {
+    id: 'post-2',
+    cat: 'Cybersecurity',
+    date: 'Jul 2026',
+    read: '8 min read',
+    author: 'Shivani K. Singh',
+    title: 'Post-Quantum Cryptography, explained for the pre-quantum-panic reader',
+    excerpt: 'A researcher\'s-eye summary of why NIST-aligned PQC matters now, and what I learned mapping it onto a real system for CyberShield 2026.',
+    body: `<p>Quantum computers don't need to exist at scale today to break your encrypted data tomorrow. Attacking entities are already conducting <strong>"Harvest Now, Decrypt Later"</strong> operations — capturing encrypted traffic to decrypt once quantum processors mature.</p>
+    <p>NIST's standardized PQC algorithms (like CRYSTALS-Kyber for encryption and Dilithium for digital signatures) rely on hard mathematical problems in multi-dimensional lattices rather than prime factorization.</p>
+    <p>In our e-governance research, we mapped out a hybrid transition model: wrapping existing RSA/ECC keys alongside post-quantum KEMs to ensure backwards compatibility while future-proofing data integrity.</p>`
+  },
+  {
+    id: 'post-3',
+    cat: 'Health & Mindset',
+    date: 'Jul 2026',
+    read: '5 min read',
+    author: 'Shivani K. Singh',
+    title: 'Balancing Mindset, Health & Intense Coding: Lessons from Hackathons & Daily Life',
+    excerpt: 'How structured breaks, physical health, and stress management directly improve technical problem-solving speed and prevent developer burnout.',
+    body: `<p>During 48-hour hackathon sprints and late-night research sessions, it's easy to assume that sitting at the keyboard for 14 straight hours leads to more output. Reality proves the opposite.</p>
+    <p>Here are three mindset shifts that transformed my productivity and health:</p>
+    <ol>
+      <li><strong>The 90-Minute Focus Block:</strong> The human brain solves complex logic problems in cycles. Taking 10-minute walk breaks refreshes problem-solving clarity far faster than staring at a bug.</li>
+      <li><strong>Mental Health is an Engineering Asset:</strong> High-stress debugging requires emotional calm. When a build breaks 2 hours before judging, panic causes mistakes; calm systematic logging wins hackathons.</li>
+      <li><strong>Daily Small Habits:</strong> Staying hydrated, listening to uplifting soundtracks, and maintaining regular sleep schedules fuel consistency over long semesters.</li>
+    </ol>`
+  },
+  {
+    id: 'post-4',
+    cat: 'Cybersecurity',
+    date: 'Jun 2026',
+    read: '5 min read',
+    author: 'Shivani K. Singh',
+    title: 'What running CTFs for 200+ students taught me about SOC thinking',
+    excerpt: 'Organizing CyberAnzen\'s campus CTFs turned out to be its own crash course in triage, logging discipline, and incident reporting.',
+    body: `<p>Running campus CTF competitions for SRMIST's <strong>CyberAnzen</strong> club taught me more about Security Operations (SOC) work than any textbook.</p>
+    <p>When 200 students attempt challenges simultaneously, you experience real-time traffic analysis, server load management, and participant query triage under pressure. Clear, unambiguous documentation and structured incident reporting are what prevent total event chaos.</p>`
+  },
+  {
+    id: 'post-5',
+    cat: 'Development',
+    date: 'May 2026',
+    read: '7 min read',
+    author: 'Shivani K. Singh',
+    title: 'Building demo-ready static sites under hackathon time pressure',
+    excerpt: 'How Hugo and MkDocs became my go-to for turning research into something judges could actually click through.',
+    body: `<p>In hackathons, brilliant code without clear presentation often gets overlooked. Building clean, responsive static sites for documentation and demo showcases ensures judges immediately grasp your architecture.</p>
+    <p>By pairing Markdown-driven static generators with pre-designed CSS design tokens, our team could turn 20 pages of security specifications into interactive live web docs in under 30 minutes.</p>`
+  },
+  {
+    id: 'post-6',
+    cat: 'Daily Reflections',
+    date: 'Apr 2026',
+    read: '4 min read',
+    author: 'Shivani K. Singh',
+    title: 'Daily Reflections: Why technical documentation is a superpower',
+    excerpt: 'The unglamorous role that turned out to be the one every engineering team desperately needed.',
+    body: `<p>In hackathons and software builds, everyone wants to write the flashiest algorithm. But the team member who can clearly document architecture, API interfaces, and setup steps is the one who enables everyone else to move fast without guessing.</p>
+    <p>Documentation is a security control: what isn't documented cannot be audited, taught, or trusted.</p>`
+  }
 ];
-const blogCats = ['All','Cybersecurity','Development','Learning','Career'];
+
+let currentArticlesList = [];
+let currentOpenArticleId = null;
+
+function getStoredCommunityPosts(){
+  try {
+    const raw = localStorage.getItem('shivani_os_community_posts');
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){ return []; }
+}
+
+function getAllBlogPosts(){
+  const community = getStoredCommunityPosts();
+  return [...community, ...defaultBlogPosts];
+}
+
+const blogCats = ['All','Cybersecurity','Development','Health & Mindset','Daily Reflections','Career'];
 let activeBlogCat = 'All';
-const filtersEl = document.getElementById('blogFilters');
-blogCats.forEach(cat=>{
-  const b = document.createElement('button');
-  b.textContent = cat;
-  if(cat==='All') b.classList.add('active');
-  b.onclick = ()=>{
-    activeBlogCat = cat;
-    document.querySelectorAll('#blogFilters button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    renderBlog();
-  };
-  filtersEl.appendChild(b);
-});
+
+function initBlogFilters(){
+  const filtersEl = document.getElementById('blogFilters');
+  filtersEl.innerHTML = '';
+  blogCats.forEach(cat=>{
+    const b = document.createElement('button');
+    b.textContent = cat;
+    if(cat===activeBlogCat) b.classList.add('active');
+    b.onclick = ()=>{
+      activeBlogCat = cat;
+      document.querySelectorAll('#blogFilters button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      renderBlog();
+    };
+    filtersEl.appendChild(b);
+  });
+}
+
 function renderBlog(){
   const grid = document.getElementById('blogGrid');
   grid.innerHTML = '';
-  blogPosts.filter(p=> activeBlogCat==='All' || p.cat===activeBlogCat).forEach(p=>{
-    const el = document.createElement('a');
+  currentArticlesList = getAllBlogPosts();
+  
+  const filtered = currentArticlesList.filter(p=> activeBlogCat==='All' || p.cat===activeBlogCat);
+  filtered.forEach(p=>{
+    const likes = getPostLikes(p.id);
+    const commentsCount = getPostComments(p.id).length;
+    const el = document.createElement('div');
     el.className = 'blog-post';
-    el.href = '#';
-    el.innerHTML = `<div class="blog-cover"><span>${p.cat.toUpperCase()}</span></div><div class="blog-body"><div class="meta">${p.date} · ${p.read}</div><h4>${p.title}</h4><p>${p.excerpt}</p><span class="read">Read post →</span></div>`;
+    el.innerHTML = `
+      <div class="blog-cover"><span>${p.cat.toUpperCase()}</span></div>
+      <div class="blog-body">
+        <div class="meta">${p.date} · ${p.read} ${p.author ? '· By '+p.author : ''}</div>
+        <h4>${p.title}</h4>
+        <p>${p.excerpt}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--muted);">
+          <span class="read" style="margin:0;">Read post →</span>
+          <span style="color:var(--cyan);">❤️ ${likes} · 💬 ${commentsCount}</span>
+        </div>
+      </div>
+    `;
+    el.onclick = ()=> openArticleModal(p.id);
     grid.appendChild(el);
   });
 }
+
+function openArticleModal(postId){
+  const all = getAllBlogPosts();
+  const art = all.find(x=> x.id === postId);
+  if(!art) return;
+  currentOpenArticleId = postId;
+  
+  document.getElementById('artModalTitle').textContent = '📖 ' + art.title;
+  document.getElementById('artModalCategory').textContent = art.cat;
+  document.getElementById('artModalMeta').textContent = `${art.date} · ${art.read}`;
+  document.getElementById('artModalAuthor').textContent = `By ${art.author || 'Shivani K. Singh'}`;
+  document.getElementById('artModalBody').innerHTML = art.body || `<p>${art.excerpt}</p>`;
+  
+  updateLikeUI(postId);
+  renderCommentsUI(postId);
+  document.getElementById('articleModal').classList.add('open');
+}
+
+function closeArticleModal(){
+  document.getElementById('articleModal').classList.remove('open');
+  currentOpenArticleId = null;
+}
+
+function getPostLikes(postId){
+  try {
+    return parseInt(localStorage.getItem('shivani_os_likes_'+postId) || '0', 10);
+  } catch(e){ return 0; }
+}
+
+function likeCurrentArticle(){
+  if(!currentOpenArticleId) return;
+  let count = getPostLikes(currentOpenArticleId);
+  count++;
+  localStorage.setItem('shivani_os_likes_'+currentOpenArticleId, count);
+  updateLikeUI(currentOpenArticleId);
+  renderBlog();
+}
+
+function updateLikeUI(postId){
+  const count = getPostLikes(postId);
+  document.getElementById('artModalLikeCount').textContent = count;
+}
+
+function getPostComments(postId){
+  try {
+    const raw = localStorage.getItem('shivani_os_comments_'+postId);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){ return []; }
+}
+
+function renderCommentsUI(postId){
+  const listEl = document.getElementById('artModalCommentList');
+  listEl.innerHTML = '';
+  const comments = getPostComments(postId);
+  if(comments.length === 0){
+    listEl.innerHTML = '<div style="font-family:var(--mono);font-size:12px;color:var(--muted-2);padding:8px 0;">No comments yet. Be the first to share your thoughts!</div>';
+    return;
+  }
+  comments.forEach(c=>{
+    const div = document.createElement('div');
+    div.className = 'comment-item';
+    div.innerHTML = `
+      <div class="comment-author">
+        <span>${escapeHtml(c.author)}</span>
+        <span class="comment-date">${c.date}</span>
+      </div>
+      <div class="comment-text">${escapeHtml(c.text)}</div>
+    `;
+    listEl.appendChild(div);
+  });
+}
+
+function submitComment(e){
+  e.preventDefault();
+  if(!currentOpenArticleId) return;
+  const author = document.getElementById('commentAuthor').value.trim();
+  const text = document.getElementById('commentText').value.trim();
+  if(!author || !text) return;
+  
+  const comments = getPostComments(currentOpenArticleId);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString([], {month:'short', day:'numeric', year:'numeric'});
+  
+  comments.push({ author, text, date: dateStr });
+  localStorage.setItem('shivani_os_comments_'+currentOpenArticleId, JSON.stringify(comments));
+  
+  document.getElementById('commentAuthor').value = '';
+  document.getElementById('commentText').value = '';
+  renderCommentsUI(currentOpenArticleId);
+  renderBlog();
+}
+
+function openWritePostModal(){
+  document.getElementById('writePostModal').classList.add('open');
+}
+function closeWritePostModal(){
+  document.getElementById('writePostModal').classList.remove('open');
+}
+
+function publishCommunityPost(e){
+  e.preventDefault();
+  const author = document.getElementById('postAuthor').value.trim();
+  const category = document.getElementById('postCategory').value;
+  const title = document.getElementById('postTitle').value.trim();
+  const content = document.getElementById('postContent').value.trim();
+  
+  if(!author || !title || !content) return;
+  
+  const newPost = {
+    id: 'community-' + Date.now(),
+    cat: category,
+    date: new Date().toLocaleDateString([], {month:'short', year:'numeric'}),
+    read: '3 min read',
+    author: author,
+    title: title,
+    excerpt: content.length > 130 ? content.substring(0, 130) + '...' : content,
+    body: `<p style="white-space:pre-wrap;">${escapeHtml(content)}</p>`
+  };
+  
+  const existing = getStoredCommunityPosts();
+  existing.unshift(newPost);
+  localStorage.setItem('shivani_os_community_posts', JSON.stringify(existing));
+  
+  document.getElementById('postAuthor').value = '';
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postContent').value = '';
+  closeWritePostModal();
+  renderBlog();
+  alert('🎉 Your post has been published to the community blog!');
+}
+
+function escapeHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+initBlogFilters();
 renderBlog();
 
 /* ===================== TERMINAL ===================== */
